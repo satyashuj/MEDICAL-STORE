@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Elastic Adhesive Bandage</title>
+
+<style>
+body{font-family:Arial;text-align:center;background:#f5f7fb;}
+.product{background:white;padding:20px;margin:50px auto;width:300px;border-radius:10px;}
+button{padding:10px;background:#0a7c5c;color:white;border:none;width:100%;}
+</style>
+
+</head>
+<body>
+
+<h1>Elastic Adhesive Bandage</h1>
+
+<div class="product">
+<p>Strong adhesive bandage</p>
+<h3>₹250</h3>
+<button onclick="add()">ADD</button>
+</div>
+
+<script>
+function add(){
+let c=JSON.parse(localStorage.getItem("cart"))||[];
+c.push({name:"Elastic Bandage",price:250});
+localStorage.setItem("cart",JSON.stringify(c));
+alert("Added");
+}
+</script>
+
+</body>
+</html>

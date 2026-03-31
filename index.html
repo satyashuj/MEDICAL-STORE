@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Kromacare Medical</title>
+<link rel="stylesheet" href="style.css">
+
+<style>
+
+/* PRODUCTS */
+#products {
+    text-align: center;
+    padding: 50px 20px;
+}
+
+.card {
+    display: inline-block;
+    width: 260px;
+    background: white;
+    padding: 20px;
+    margin: 15px;
+    border-radius: 12px;
+    box-shadow: 0 5px 12px rgba(0,0,0,0.1);
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+/* CONTACT */
+#contact {
+    text-align: center;
+    padding: 40px;
+    background: #e8f5f1;
+}
+
+/* FOOTER */
+.footer {
+    background: #1c1c1c;
+    color: white;
+    padding: 40px 20px;
+}
+
+.footer-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+}
+
+.footer-box {
+    width: 30%;
+    min-width: 250px;
+}
+
+/* POPUP */
+.popup {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.6);
+}
+
+.popup-content {
+    background: white;
+    width: 320px;
+    padding: 20px;
+    margin: 100px auto;
+    border-radius: 10px;
+    text-align: center;
+}
+.container {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    flex-wrap: wrap; /* responsive */
+}
+
+.card {
+    width: 250px;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    padding: 15px;
+    text-align: center;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.card img {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+button {
+    margin-top: 8px;
+    padding: 8px 12px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.details-btn {
+    background-color: #3498db;
+    color: white;
+}
+
+.container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+}
+
+.product {
+    width: 240px;
+    background: white;
+    padding: 15px;
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.product img {
+    width: 100%;
+    height: 140px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.product h3 {
+    color: green;
+    margin: 10px 0;
+}
+
+button {
+    width: 100%;
+    padding: 8px;
+    background: #2ecc71;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.qty {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin: 10px 0;
+}
+
+.qty button {
+    width: 30px;
+    height: 30px;
+    background: #ddd;
+    color: black;
+    border-radius: 5px;
+}
+
+.qty span {
+    font-size: 16px;
+    width: 20px;
+    text-align: center;
+}
+button:hover {
+    background: #27ae60;
+}
+.pay-btn {
+    background-color: #2ecc71;
+    color: white;
+}
+/* WHATSAPP */
+.whatsapp {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: #25D366;
+    padding: 15px;
+    border-radius: 50%;
+    color: white;
+    font-size: 22px;
+    text-decoration: none;
+}
+
+</style>
+</head>
+
+<body>
+
+<header class="navbar">
+
+<div class="logo-box">
+    <img src="logo.png" alt="logo">
+</div>
+
+<nav>
+
+<a href="#">Home</a>
+
+<div class="dropdown">
+    <a href="#">Shop ▾</a>
+    <div class="dropdown-content">
+       <a href="cotton-crepe.html">Cotton Crepe Bandage</a>
+<a href="elastic.html">Elastic Adhesive Bandage</a>
+<a href="gauze.html">Gauze Swab</a>
+<a href="gamjee.html">Gamjee Rolls</a>
+<a href="tape.html">Microporous Paper Tape</a>
+    </div>
+</div>
+
+<a href="about.html">About Us</a>
+<a href="tracker.html">Consignment Tracker</a>
+<a href="reviews.html">Customers Reviews</a>
+
+<div class="dropdown">
+    <a href="#">More ▾</a>
+    <div class="dropdown-content">
+        <a href="contact.html">Contact</a>
+        <a href="support.html">Support</a>
+    </div>
+</div>
+
+<a href="#" onclick="toggleSearch()">🔍</a>
+
+<a href="orders.html">🛒 <span id="cartCount">0</span></a>
+
+<a href="#" onclick="openLogin()">👤</a>
+
+</nav>
+</header>
+
+<!-- SEARCH -->
+<div id="searchBox" class="search-box">
+<input type="text" id="searchInput" placeholder="Search products..." onkeyup="searchProduct()">
+</div>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <h1>
+Welcome to Kromacare
+<br>
+  </h1>
+<h2>We Care Like Maa 💚</h2>
+<p>Premium Medical Products for Hospitals & Clinics</p>
+</section>
+
+<!-- PRODUCTS -->
+<section id="products">
+<h1>Cotton Crepe Bandage</h1>
+
+<div class="product-row">
+
+<div class="container">
+
+    <div class="product">
+        <img src="Kromacare cotton Crepe Bandage.jpg">
+        <p>SURE CREPE 6 cm x 4 meter</p>
+        <h3>₹590</h3>
+         <div class="qty">
+        <button onclick="changeQty(this, -1)">-</button>
+        <span>1</span>
+        <button onclick="changeQty(this, 1)">+</button>
+    </div>
+      <button onclick="addToCartWithQty(this, 'Crepe 6cm', 590)">ADD</button>
+    </div>
+
+    <div class="product">
+        <img src="kBandage.jpg">
+        <p>SURE CREPE 8 cm x 4 meter</p>
+        <h3>₹440</h3>
+         <div class="qty">
+        <button onclick="changeQty(this, -1)">-</button>
+        <span>1</span>
+        <button onclick="changeQty(this, 1)">+</button>
+    </div>
+       <button onclick="addToCartWithQty(this, 'Crepe 8cm', 440)">ADD</button>
+
+    </div>
+
+    <div class="product">
+        <img src="CBandage.jpg">
+        <p>SURE CREPE 10 cm x 4 meter</p>
+        <h3>₹330</h3>
+         <div class="qty">
+        <button onclick="changeQty(this, -1)">-</button>
+        <span>1</span>
+        <button onclick="changeQty(this, 1)">+</button>
+    </div>
+       <button onclick="addToCartWithQty(this, 'Crepe 10cm', 330)">ADD</button>
+
+    </div>
+
+    <div class="product">
+        <img src="Bandage.jpg">
+        <p>SURE CREPE 15 cm x 4 meter</p>
+        <h3>₹280</h3>
+         <div class="qty">
+        <button onclick="changeQty(this, -1)">-</button>
+        <span>1</span>
+        <button onclick="changeQty(this, 1)">+</button>
+    </div>
+      <button onclick="addToCartWithQty(this, 'Crepe 15cm', 280)">ADD</button>
+    </div>
+
+</div>
+
+</div>
+</section>
+
+<!-- WHATSAPP -->
+<a href="https://wa.me/919559166756" target="_blank" class="whatsapp">💬</a>
+
+<!-- LOGIN POPUP -->
+<div id="loginPopup" class="popup">
+<div class="popup-content">
+<span onclick="closeLogin()">✖</span>
+<h2>Login</h2>
+<input type="text" id="mobile" placeholder="Enter Mobile Number">
+<button onclick="login()">Login</button>
+</div>
+</div>
+
+
+<section id="products">
+    <h2>Kromacare Rolled cotton Gauze </h2>
+
+   <div class="container">
+
+    <div class="card">
+        <img src="Rolled cotton Gauze.jpg" alt="Gauze">
+        <h3>Rolled cotton Gauze </h3>
+        <p>12 Rolls per Pack | 7 cm x 3m Roll | Not Sterilised</p>
+        <button class="details-btn" onclick="showDetails('gauze')">View Details</button>
+         <div class="qty">
+        <button onclick="changeQty(this, -1)">-</button>
+        <span>1</span>
+        <button onclick="changeQty(this, 1)">+</button>
+    </div>
+        <button class="pay-btn" onclick="makePayment('gauze')">ADD</button>
+    </div>
+
+    <div class="card">
+        <img src="Gauze.jpg" alt="Crepe Bandage">
+        <h3>Rolled cotton Gauze </h3>
+        <p>12 Rolls per Pack | 9 cm x 3m/4m Roll | Not Sterilised</p>
+        <button class="details-btn" onclick="showDetails('crepe')">View Details</button>
+         <div class="qty">
+        <button onclick="changeQty(this, -1)">-</button>
+        <span>1</span>
+        <button onclick="changeQty(this, 1)">+</button>
+    </div>
+        <button class="pay-btn" onclick="makePayment('crepe')">ADD</button>
+    </div>
+
+    <div class="card">
+        <img src="cotton.jpg" alt="cotton">
+        <h3>Rolled cotton Gauze</h3>
+        <p>12 Rolls per Pack | 14 cm x 3m/4m Roll | Not SterilisedLatex gloves for hygiene & medical use.</p>
+        <button class="details-btn" onclick="showDetails('gloves')">View Details</button>
+         <div class="qty">
+        <button onclick="changeQty(this, -1)">-</button>
+        <span>1</span>
+        <button onclick="changeQty(this, 1)">+</button>
+    </div>
+        <button class="pay-btn" onclick="makePayment('gloves')">ADD</button>
+    </div>
+
+
+    <div class="card">
+        <img src="crepe.jpg" alt="cotton">
+        <h3>Kromacare cotton Crepe Bandage</h3>
+        <p>Available size</p>
+        <button class="details-btn" onclick="showDetails('gloves')">View Details</button>
+         <div class="qty">
+        <button onclick="changeQty(this, -1)">-</button>
+        <span>1</span>
+        <button onclick="changeQty(this, 1)">+</button>
+    </div>
+        <button class="pay-btn" onclick="makePayment('gloves')">ADD</button>
+    </div>
+
+</div>
+
+</section>
+
+<!-- POPUP -->
+<div id="popup" class="popup">
+    <div class="popup-content">
+        <span onclick="closePopup()">X</span>
+        <p id="popupText"></p>
+    </div>
+</div>
+
+<!-- CONTACT -->
+<section id="contact">
+    <h2>Contact</h2>
+    <p>Call / WhatsApp: 9559166756 / 9452774473</p>
+    <p>Email: info@kromacare.in</p>
+</section>
+
+<section class="footer">
+
+    <div class="footer-container">
+
+        <!-- LEFT -->
+        <div class="footer-box">
+            <h2>KROMACARE</h2>
+
+            <h3>About Us</h3>
+            <p>
+                Kromacare is a trusted brand manufacturing high-quality
+                medical products like gauze, bandages and gloves.
+                We focus on comfort, safety and reliability.
+            </p>
+
+            <a href="about.html">View More</a>
+        </div>
+
+        <!-- MIDDLE -->
+        <div class="footer-box">
+            <h3>Menu</h3>
+            <p>Home</p>
+            <p>Shop ></p>
+            <p>About Us</p>
+            <p>Customers Reviews</p>
+            <p>More ></p>
+
+            <br>
+
+            <p>📧 info@kromacare.in</p>
+            <p>📞 9559166756 / 9452774473</p>
+        </div>
+
+        <!-- RIGHT -->
+        <div class="footer-box">
+            <h3>Visit Us</h3>
+            <p>
+                34/118, Near Kotwaleswar Mandir, Meston Road, Chawal Mandi, Kanpur-208001, Uttar Pradesh
+            </p>
+
+            <h3>Follow us</h3>
+            <div class="social">
+                <span>📷</span>
+                <span>▶</span>
+                <span>in</span>
+            </div>
+
+            <!-- MAP -->
+            <iframe 
+                src="https://maps.google.com/maps?q=kanpur&t=&z=13&ie=UTF8&iwloc=&output=embed"
+                width="100%" height="200">
+            </iframe>
+        </div>
+
+    </div>
+
+</section>
+
+<footer>
+    <p>© 2026 Kromacare</p>
+</footer>
+<script>
+
+  function changeQty(btn, change){
+    let span = btn.parentElement.querySelector("span");
+    let qty = parseInt(span.innerText);
+
+    qty += change;
+
+    if(qty < 1) qty = 1;
+
+    span.innerText = qty;
+}
+
+function addToCartWithQty(btn, name, price){
+    let card = btn.parentElement;
+    let qty = parseInt(card.querySelector(".qty span").innerText);
+
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+    let existing = cart.find(item => item.name === name);
+
+    if(existing){
+        existing.qty += qty;
+        existing.total = existing.qty * existing.price;
+    } else {
+        cart.push({
+            name: name,
+            price: price,
+            qty: qty,
+            total: price * qty
+        });
+    }
+
+    localStorage.setItem("cart", JSON.stringify(cart));
+
+    updateCartCount();
+
+    alert(name + " x" + qty + " added");
+}
+
+  function showDetails(product) {
+    alert("Showing details for: " + product);
+}
+
+function makePayment(product) {
+    alert("Redirecting to payment for: " + product);
+}
+
+
+/* CART COUNT */
+function updateCartCount() {
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+    document.getElementById("cartCount").innerText = cart.length;
+}
+
+window.onload = updateCartCount;
+
+
+/* SEARCH */
+function toggleSearch() {
+    let box = document.getElementById("searchBox");
+    box.style.display = box.style.display === "block" ? "none" : "block";
+}
+
+function searchProduct() {
+    let input = document.getElementById("searchInput").value.toLowerCase();
+    let items = document.querySelectorAll(".product-item");
+
+    items.forEach(item => {
+        let text = item.innerText.toLowerCase();
+        item.style.display = text.includes(input) ? "block" : "none";
+    });
+}
+
+/* LOGIN */
+function openLogin() {
+    document.getElementById("loginPopup").style.display = "block";
+}
+function addToCart(name, price){
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+    cart.push({name: name, price: price});
+    localStorage.setItem("cart", JSON.stringify(cart));
+    alert(name + " added to cart");
+}
+function closeLogin() {
+    document.getElementById("loginPopup").style.display = "none";
+}
+
+function login() {
+    let mobile = document.getElementById("mobile").value;
+
+    if (mobile.length < 10) {
+        alert("Enter valid number");
+        return;
+    }
+
+    localStorage.setItem("login", true);
+    alert("Login Success");
+    closeLogin();
+}
+
+let images = [
+    "https://png.pngtree.com/thumb_back/fh260/background/20240912/pngtree-doctor-holding-clipboard-in-hospital-corridor-medical-stock-photo-image_16150320.jpg",
+
+    "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSQDxvF9BKkYfh9KpsTCdt7LUMKHLo2kmc56Q&s",
+
+    "https://skydecengineers.com/wp-content/uploads/2023/09/medical-store.png",
+
+
+    "https://i.ytimg.com/vi/53HkTH2PwU0/hq720.jpg?sqp=-oaymwE7CK4FEIIDSFryq4qpAy0IARUAAAAAGAElAADIQj0AgKJD8AEB-AH-DoACuAiKAgwIABABGGUgZShlMA8=&rs=AOn4CLDnP3dxhi4eXobnL_xWzJT70Hsd-w",
+
+    "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQJKG4iBn0rf3CtWIy0zV4igCKsYTdGZHLORA&s"
+];
+
+let index = 0;
+
+function changeBackground(){
+    document.getElementById("hero").style.backgroundImage =
+        "linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('" + images[index] + "')";
+
+    index = (index + 1) % images.length;
+}
+
+// initial load
+changeBackground();
+
+// auto change every 3 sec
+setInterval(changeBackground, 3000);
+</script>
+
+</body>
+</html>

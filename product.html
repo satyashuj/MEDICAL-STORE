@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Product Page</title>
+
+<style>
+
+/* BODY */
+body{
+margin:0;
+font-family:Arial;
+background:#f5f7fb;
+}
+
+/* MAIN */
+.container{
+display:flex;
+flex-wrap:wrap;
+padding:40px;
+gap:30px;
+}
+
+/* LEFT IMAGE */
+.image-box{
+flex:1;
+min-width:300px;
+text-align:center;
+}
+
+.image-box img{
+width:80%;
+}
+
+/* RIGHT DETAILS */
+.details{
+flex:1;
+min-width:300px;
+}
+
+h1{margin:0;}
+.price{
+color:#0a7c5c;
+font-size:22px;
+margin:10px 0;
+}
+
+/* BUTTON */
+button{
+padding:10px;
+width:200px;
+background:#0a7c5c;
+color:white;
+border:none;
+margin-top:10px;
+cursor:pointer;
+}
+
+/* QUANTITY */
+.qty{
+margin-top:10px;
+}
+
+/* SECTION */
+.section{
+padding:20px 40px;
+}
+
+/* FEATURES */
+ul{
+text-align:left;
+max-width:600px;
+margin:auto;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<!-- IMAGE -->
+<div class="image-box">
+<img src="img/crepe15.jpg">
+</div>
+
+<!-- DETAILS -->
+<div class="details">
+
+<h1>Cotton Crepe Bandage</h1>
+
+<p class="price">₹590</p>
+
+<!-- SIZE -->
+<label>Select Size:</label><br>
+<select id="size">
+<option>6CM</option>
+<option>8CM</option>
+<option>10CM</option>
+<option>15CM</option>
+</select>
+
+<!-- QTY -->
+<div class="qty">
+<button onclick="changeQty(-1)">-</button>
+<span id="qty">1</span>
+<button onclick="changeQty(1)">+</button>
+</div>
+
+<!-- ADD -->
+<button onclick="addToCart()">Add to Cart</button>
+
+</div>
+
+</div>
+
+<!-- DESCRIPTION -->
+<div class="section">
+<h2>Description</h2>
+<p>
+Crepe bandage provides support, compression and helps in injury recovery.
+Used for sprains, swelling and muscle support.
+</p>
+</div>
+
+<!-- FEATURES -->
+<div class="section">
+<h2>Features</h2>
+<ul>
+<li>High elasticity and stretch fit</li>
+<li>Comfortable and breathable</li>
+<li>Provides uniform compression</li>
+<li>Supports joints and muscles</li>
+</ul>
+</div>
+
+<!-- USES -->
+<div class="section">
+<h2>Uses</h2>
+<ul>
+<li>Sprains & strains</li>
+<li>Swelling support</li>
+<li>Post injury recovery</li>
+</ul>
+</div>
+
+<script>
+
+let quantity = 1;
+
+function changeQty(val){
+quantity += val;
+if(quantity < 1) quantity = 1;
+document.getElementById("qty").innerText = quantity;
+}
+
+function addToCart(){
+let size = document.getElementById("size").value;
+
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+cart.push({
+name:"Crepe Bandage",
+price:590,
+size:size,
+qty:quantity
+});
+
+localStorage.setItem("cart", JSON.stringify(cart));
+
+alert("Added to Cart");
+}
+
+</script>
+
+</body>
+</html>

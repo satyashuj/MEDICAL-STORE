@@ -1,0 +1,379 @@
+/* RESET */
+body {
+    margin: 0;
+    font-family: Arial;
+}
+
+/* NAVBAR */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 40px;
+    background: #fff;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+/* LOGO */
+.logo-box {
+    display: flex;
+    align-items: center;
+}
+
+.logo-box img {
+    height: 50px;
+}
+
+.logo-box h2 {
+    font-size: 20px;
+    font-weight: bold;
+}
+
+/* NAV LINKS */
+nav {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+nav a {
+    text-decoration: none;
+    color: black;
+    font-size: 15px;
+}
+
+
+.navbar a {
+    margin: 0 12px;
+    text-decoration: none;
+    color: #000;
+    font-size: 15px;
+    white-space: nowrap;
+}
+
+/* DROPDOWN */
+.dropdown {
+    position: relative;
+}
+
+.dropdown-content {
+    display: none;
+    position: absolute;
+    top: 35px;
+    left: 0;
+    background: white;
+    width: 220px;
+    box-shadow: 0 5px 10px rgba(0,0,0,0.2);
+}
+
+.dropdown-content a {
+    display: block;
+    padding: 10px;
+}
+
+.dropdown-content a:hover {
+    background: #f2f2f2;
+}
+
+.dropdown:hover .dropdown-content {
+    display: block;
+}
+
+.hero {
+    height: 90vh;
+    background-size: cover;
+    background-position: center;
+    color: white;
+    text-align: center;
+    padding-top: 150px;
+    transition: background-image 1s ease-in-out;
+}
+
+.product-row {
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+}
+
+.product {
+    width: 220px;
+    text-align: center;
+    margin: 20px;
+}
+
+.product img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+}
+
+.product h3 {
+    color: #1a73e8;
+}
+
+.whatsapp {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: #25D366;
+    color: white;
+    font-size: 25px;
+    padding: 15px;
+    border-radius: 50%;
+}
+
+.footer {
+    background: #f5f5f5;
+    padding: 40px 20px;
+}
+
+.footer-container {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+}
+
+.main-container {
+    max-width: 800px;   /* center width */
+    margin: auto;       /* center align */
+    text-align: center; /* text center */
+}
+button {
+    margin: 10px 0;
+    padding: 8px 15px;
+}
+
+#products {
+    text-align: center;
+    padding: 50px 20px;
+}
+
+#products {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+#products .card {
+    width: 250px;
+    background: #f4f4f4;
+    padding: 20px;
+    margin: 15px;
+    border-radius: 10px;
+    text-align: center;
+}
+
+#products {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.popup-content {
+    background: white;
+    padding: 20px;
+    width: 300px;
+    margin: 100px auto;
+    text-align: center;
+}
+
+
+.search-box {
+    display: none;
+    text-align: center;
+    padding: 10px;
+    background: #f5f5f5;
+}
+
+.search-box input {
+    width: 300px;
+    padding: 8px;
+}
+/* CONTACT CENTER */
+#contact {
+    text-align: center;
+    padding: 40px;
+}
+
+/* LOGIN POPUP */
+.login-popup {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.5);
+}
+
+.login-box {
+    background: white;
+    width: 350px;
+    padding: 20px;
+    margin: 100px auto;
+    text-align: center;
+    border-radius: 10px;
+}
+
+/* TABS */
+.tabs {
+    display: flex;
+    justify-content: center;
+    margin: 20px;
+}
+
+.tab {
+    padding: 10px 30px;
+    background: #ddd;
+    margin: 5px;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+.back-btn {
+    display: inline-block;
+    margin: 20px;
+    padding: 8px 15px;
+    background: #3b78b5;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+body {
+    margin: 0;
+    font-family: Arial;
+    background: #f5f5f5;
+}
+
+/* CENTER BOX */
+.cart-container {
+    text-align: center;
+    margin-top: 100px;
+}
+
+/* IMAGE */
+.cart-container img {
+    width: 150px;
+    opacity: 0.6;
+}
+
+/* TEXT */
+.cart-container h2 {
+    margin: 20px;
+    font-weight: normal;
+}
+
+/* BUTTON */
+.cart-container button {
+    margin-top: 20px;
+    padding: 15px 40px;
+    background: #3b78b5;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+}
+.tab.active {
+    background: #3b78b5;
+    color: white;
+}
+
+body {
+    font-family: Arial;
+    background: #f5f5f5;
+}
+
+.cart-container {
+    text-align: center;
+    padding: 50px;
+}
+
+img {
+    width: 120px;
+    opacity: 0.6;
+}
+
+h2 {
+    font-weight: normal;
+}
+
+#cartItems {
+    margin: 20px;
+}
+
+.item {
+    background: white;
+    margin: 10px auto;
+    padding: 15px;
+    width: 300px;
+    border-radius: 8px;
+}
+
+.btns button {
+    margin: 10px;
+    padding: 12px 25px;
+    background: #3b78b5;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+/* LOGIN POPUP */
+.popup {
+    display: none;
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.6);
+    top: 0;
+}
+
+.popup-box {
+    background: white;
+    padding: 20px;
+    width: 300px;
+    margin: 100px auto;
+    border-radius: 10px;
+}
+
+.dropdown {
+    position: relative;
+    display: inline-block;
+}
+
+/* IMPORTANT FIX */
+.dropdown-content {
+    display: none;
+    position: absolute;
+    top: 100%;   /* gap remove */
+    left: 0;
+    background: white;
+    min-width: 200px;
+    box-shadow: 0 5px 10px rgba(0,0,0,0.2);
+    z-index: 999;
+}
+
+/* hover fix */
+.dropdown:hover .dropdown-content {
+    display: block;
+}
+
+/* smooth hover */
+.dropdown-content a {
+    display: block;
+    padding: 10px;
+    color: black;
+    text-decoration: none;
+}
+
+.dropdown-content a:hover {
+    background: #f2f2f2;
+}
+.footer-box {
+    width: 30%;
+    min-width: 250px;
+}

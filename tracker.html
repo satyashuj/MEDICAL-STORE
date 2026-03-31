@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Consignment Tracker</title>
+
+<style>
+
+/* BODY */
+body {
+    margin: 0;
+    font-family: Arial;
+    background: linear-gradient(135deg, #0a7c5c, #3b78b5);
+}
+
+/* CENTER BOX */
+.container {
+    width: 400px;
+    margin: 100px auto;
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+}
+
+/* HEADING */
+h1 {
+    color: #0a7c5c;
+}
+
+/* INPUT */
+input {
+    width: 90%;
+    padding: 12px;
+    margin-top: 20px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+}
+
+/* BUTTON */
+button {
+    width: 95%;
+    padding: 12px;
+    margin-top: 15px;
+    background: #0a7c5c;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+/* RESULT */
+#result {
+    margin-top: 20px;
+    font-weight: bold;
+}
+
+/* BACK BUTTON */
+.back-btn {
+    margin-top: 20px;
+    background: #3b78b5;
+}
+
+/* STATUS COLORS */
+.success { color: green; }
+.pending { color: orange; }
+.failed { color: red; }
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Track Your Order</h1>
+
+<input type="text" id="trackId" placeholder="Enter Tracking ID">
+
+<button onclick="track()">Track Now</button>
+
+<p id="result"></p>
+
+<button class="back-btn" onclick="goHome()">⬅ Back to Home</button>
+
+</div>
+
+<script>
+
+/* TRACK FUNCTION */
+function track() {
+
+    let id = document.getElementById("trackId").value.trim();
+    let result = document.getElementById("result");
+
+    if (id === "") {
+        result.innerHTML = "❌ Please enter Tracking ID";
+        result.className = "failed";
+        return;
+    }
+
+    // DEMO STATUS (random)
+    let status = ["Pending", "Completed", "Failed"];
+    let random = status[Math.floor(Math.random() * status.length)];
+
+    if (random === "Pending") {
+        result.innerHTML = "⏳ Order " + id + " is Pending";
+        result.className = "pending";
+    }
+    else if (random === "Completed") {
+        result.innerHTML = "✅ Order " + id + " Delivered Successfully";
+        result.className = "success";
+    }
+    else {
+        result.innerHTML = "❌ Order " + id + " Failed";
+        result.className = "failed";
+    }
+}
+
+/* BACK HOME */
+function goHome() {
+    window.location.href = "index.html";
+}
+
+</script>
+
+</body>
+</html>

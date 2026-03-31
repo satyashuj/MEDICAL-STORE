@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>My Orders</title>
+
+<style>
+body { font-family: Arial; margin: 0; }
+
+h1 { text-align: center; }
+
+.tabs {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.tab {
+    padding: 10px 20px;
+    background: #ddd;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+.tab.active {
+    background: #3498db;
+    color: white;
+}
+
+.order-item {
+    background: #f4f4f4;
+    margin: 10px auto;
+    padding: 10px;
+    width: 260px;
+    border-radius: 8px;
+}
+
+button {
+    margin-top: 5px;
+    padding: 6px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.remove-btn {
+    background: red;
+    color: white;
+}
+
+.place-btn {
+    background: green;
+    color: white;
+    width: 200px;
+}
+</style>
+
+</head>
+
+<body>
+
+<h1>
+My Orders
+<br>
+<button onclick="goHome()">⬅ Back to Home</button>
+</h1>
+
+<!-- TABS -->
+<div class="tabs">
+    <div class="tab active" onclick="showTab('pending', event)">Pending</div>
+    <div class="tab" onclick="showTab('completed', event)">Completed</div>
+    <div class="tab" onclick="showTab('failed', event)">Failed</div>
+</div>
+
+<!-- CONTENT -->
+<div id="orderContent" style="text-align:center; margin-top:30px;"></div>
+
+<script>
+
+// REMOVE ITEM
+function removeItem(index){
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+    cart.splice(index, 1);
+    localStorage.setItem("cart", JSON.stringify(cart));
+    loadOrders("cart");
+}
+
+// PLACE ORDER
+function placeOrder(){
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+    if(cart.length === 0){
+        alert("Cart Empty");
+        return;
+    }
+
+    let completed = JSON.parse(localStorage.getItem("completed")) || [];
+    completed = completed.concat(cart);
+
+    localStorage.setItem("completed", JSON.stringify(completed));
+    localStorage.removeItem("cart");
+
+    alert("Order Placed Successfully");
+    loadOrders("completed");
+}
+
+// TAB SWITCH
+function showTab(type, e) {
+    document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+    e.target.classList.add("active");
+
+    if(type === "pending") loadOrders("cart");
+    else loadOrders(type);
+}
+
+// 🔥 ADD TO CART (MERGE SAME ITEM)
+function addToCartWithQty(name, price, qty){
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+    let existing = cart.find(item => item.name === name);
+
+    if(existing){
+        existing.qty += qty;
+        existing.total = existing.qty * existing.price;
+    } else {
+        cart.push({
+            name: name,
+            price: price,
+            qty: qty,
+            total: price * qty
+        });
+    }
+
+    localStorage.setItem("cart", JSON.stringify(cart));
+}
+
+// LOAD ORDERS + TOTAL BILL
+function loadOrders(key){
+    let data = JSON.parse(localStorage.getItem(key)) || [];
+    let html = "";
+    let grandTotal = 0;
+
+    if(data.length === 0){
+        html = "<h3>No " + key + " orders</h3>";
+    } else {
+
+        data.forEach((item, index) => {
+
+            let qty = item.qty || 1;
+            let total = item.total || item.price;
+
+            grandTotal += total;
+
+            html += `
+                <div class="order-item">
+                    <p><b>${item.name}</b></p>
+                    <p>₹${item.price} × ${qty}</p>
+                    <h4>Total: ₹${total}</h4>
+                    ${key === "cart" ? `<button class="remove-btn" onclick="removeItem(${index})">Remove</button>` : ""}
+                </div>
+            `;
+        });
+
+        // 🔥 TOTAL BILL
+        html += `<h2>Total Bill: ₹${grandTotal}</h2>`;
+
+        if(key === "cart"){
+            html += `<button class="place-btn" onclick="placeOrder()">Place Order</button>`;
+        }
+    }
+
+    document.getElementById("orderContent").innerHTML = html;
+}
+
+// BACK
+function goHome(){
+    window.location.href = "index.html";
+}
+
+// DEFAULT LOAD
+loadOrders("cart");
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Cart</title>
+</head>
+<body>
+
+<h1>My Cart</h1>
+
+<div id="cartItems"></div>
+
+<h2 id="total"></h2>
+
+<script>
+
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+let div = document.getElementById("cartItems");
+let total = 0;
+
+if(cart.length === 0){
+    div.innerHTML = "<h2>Your cart is empty</h2>";
+} else {
+    cart.forEach(item => {
+        div.innerHTML += `<p>${item.name} - ₹${item.price}</p>`;
+        total += item.price;
+    });
+
+    document.getElementById("total").innerText = "Total: ₹" + total;
+}
+
+</script>
+
+</body>
+</html>

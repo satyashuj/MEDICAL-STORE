@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Microporous Tape</title>
+
+<style>
+body{text-align:center;font-family:Arial;}
+.card{background:white;padding:20px;width:300px;margin:auto;}
+</style>
+
+</head>
+<body>
+
+<h1>Microporous Paper Tape</h1>
+
+<div class="card">
+<p>Medical adhesive tape</p>
+<h3>₹90</h3>
+<button onclick="add()">ADD</button>
+</div>
+
+<script>
+function add(){
+let c=JSON.parse(localStorage.getItem("cart"))||[];
+c.push({name:"Tape",price:90});
+localStorage.setItem("cart",JSON.stringify(c));
+alert("Added");
+}
+</script>
+
+</body>
+</html>

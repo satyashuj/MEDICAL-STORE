@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Customer Reviews</title>
+
+<style>
+
+/* BODY */
+body {
+    margin: 0;
+    font-family: Arial;
+    background: #f5f5f5;
+}
+
+/* TITLE */
+h1 {
+    text-align: center;
+    margin: 40px 0 10px;
+}
+
+/* REVIEW GRID */
+.review-container {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 25px;
+    padding: 20px;
+}
+
+/* CARD */
+.review-card {
+    width: 300px;
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 5px 12px rgba(0,0,0,0.1);
+    transition: 0.3s;
+}
+
+.review-card:hover {
+    transform: translateY(-5px);
+}
+
+/* TEXT */
+.review-text {
+    margin-bottom: 15px;
+}
+
+/* USER */
+.user {
+    display: flex;
+    align-items: center;
+}
+
+.user img {
+    width: 35px;
+    margin-right: 10px;
+}
+
+/* FORM */
+.form-box {
+    text-align: center;
+    margin: 30px;
+}
+
+textarea {
+    width: 350px;
+    height: 90px;
+    padding: 10px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+}
+
+/* BUTTON */
+button {
+    padding: 10px 20px;
+    background: #0a7c5c;
+    color: white;
+    border: none;
+    margin-top: 10px;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+/* STAR */
+.star {
+    font-size: 22px;
+    cursor: pointer;
+    color: gray;
+}
+
+.active {
+    color: gold;
+}
+
+/* CONTACT */
+.contact {
+    text-align: center;
+    margin-top: 20px;
+}
+
+/* FOOTER */
+.footer {
+    background: #eee;
+    padding: 30px;
+    margin-top: 40px;
+    text-align: center;
+}
+
+.social span {
+    font-size: 25px;
+    margin: 5px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>What do our customers say?</h1>
+
+<div class="review-container" id="reviews">
+
+<!-- DEFAULT -->
+<div class="review-card">
+<div class="review-text">⭐️⭐️⭐️⭐️⭐️ Excellent quality products</div>
+<div class="user">
+<img src="https://cdn-icons-png.flaticon.com/512/149/149071.png">
+<span>Customer</span>
+</div>
+</div>
+
+<div class="review-card">
+<div class="review-text">⭐️⭐️⭐️⭐️ Good service</div>
+<div class="user">
+<img src="https://cdn-icons-png.flaticon.com/512/149/149071.png">
+<span>Customer</span>
+</div>
+</div>
+
+</div>
+
+<!-- ADD REVIEW -->
+<div class="form-box">
+
+<div id="stars">
+<span class="star active" onclick="setStar(1)">★</span>
+<span class="star active" onclick="setStar(2)">★</span>
+<span class="star active" onclick="setStar(3)">★</span>
+<span class="star active" onclick="setStar(4)">★</span>
+<span class="star active" onclick="setStar(5)">★</span>
+</div>
+
+<br>
+
+<textarea id="reviewText" placeholder="Write review"></textarea>
+<br>
+<button onclick="addReview()">Submit</button>
+
+</div>
+
+<!-- CONTACT -->
+<div class="contact">
+<p>📧 info@kromacare.in</p>
+<p>📞 9559166756</p>
+<button onclick="goHome()">⬅ Back to Home</button>
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+
+<h3>Visit Us</h3>
+<p>Kanpur, Uttar Pradesh, India</p>
+
+<h3>Follow us</h3>
+<div class="social">
+<span>📷</span>
+<span>▶</span>
+<span>in</span>
+</div>
+
+<iframe 
+src="https://maps.google.com/maps?q=kanpur&t=&z=13&ie=UTF8&iwloc=&output=embed"
+width="100%" height="200">
+</iframe>
+
+</div>
+
+<script>
+
+let selectedStar = 5;
+
+/* STAR */
+function setStar(num) {
+    selectedStar = num;
+    let stars = document.querySelectorAll(".star");
+
+    stars.forEach((s, i) => {
+        s.classList.toggle("active", i < num);
+    });
+}
+
+/* ADD REVIEW */
+function addReview() {
+    let text = document.getElementById("reviewText").value;
+
+    if (text === "") {
+        alert("Write something");
+        return;
+    }
+
+    let stars = "⭐️".repeat(selectedStar);
+
+    let review = { text, stars };
+
+    let all = JSON.parse(localStorage.getItem("reviews")) || [];
+    all.push(review);
+    localStorage.setItem("reviews", JSON.stringify(all));
+
+    location.reload();
+}
+
+/* LOAD */
+window.onload = function () {
+    let all = JSON.parse(localStorage.getItem("reviews")) || [];
+    let container = document.getElementById("reviews");
+
+    all.forEach(r => {
+        container.innerHTML += `
+        <div class="review-card">
+            <div class="review-text">${r.stars} ${r.text}</div>
+            <div class="user">
+                <img src="https://cdn-icons-png.flaticon.com/512/149/149071.png">
+                <span>Customer</span>
+            </div>
+        </div>`;
+    });
+}
+
+/* HOME */
+function goHome() {
+    window.location.href = "index.html";
+}
+
+</script>
+
+</body>
+</html>

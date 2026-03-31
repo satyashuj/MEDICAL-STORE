@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>About Us</title>
+
+<style>
+
+/* BODY */
+body {
+    margin: 0;
+    font-family: Arial;
+    background: #f5f5f5;
+}
+
+/* MAIN CONTAINER */
+.container {
+    max-width: 1000px;
+    margin: 50px auto;
+    background: white;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+/* FLEX LAYOUT */
+.content {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+/* LEFT TEXT */
+.text {
+    flex: 1;
+}
+
+/* RIGHT IMAGE */
+.image {
+    flex: 1;
+}
+
+.image img {
+    width: 100%;
+    border-radius: 10px;
+}
+
+/* HEADING */
+h1 {
+    color: #0a7c5c;
+}
+
+/* TEXT */
+p {
+    line-height: 1.6;
+}
+
+/* CONTACT */
+.contact {
+    margin-top: 20px;
+}
+
+/* BUTTON */
+button {
+    padding: 10px 20px;
+    background: #0a7c5c;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+/* FOOTER */
+.footer {
+    margin-top: 40px;
+    background: #eee;
+    padding: 30px;
+}
+
+.footer-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+}
+
+.footer-box {
+    width: 30%;
+    min-width: 250px;
+    margin-bottom: 20px;
+}
+
+.footer-box h3 {
+    color: #333;
+}
+
+.footer-box p {
+    color: #d00c0c;
+}
+
+/* SOCIAL */
+.social span {
+    font-size: 22px;
+    margin-right: 10px;
+    cursor: pointer;
+}
+
+/* MOBILE */
+@media(max-width:768px){
+    .content {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- MAIN -->
+<div class="container">
+
+    <div class="content">
+
+        <!-- LEFT -->
+        <div class="text">
+
+            <h1>About Us</h1>
+
+            <p>
+            "हम आपकी देखभाल के लिए समर्पित हैं, क्योंकि हमारा मानना है कि 'केयर' ही सबसे बड़ी ज़रूरत है..."
+            </p>
+
+            <p>
+            KROMACARE is a trusted Indian brand manufacturing high-quality medical products like gauze, bandages and gloves.
+            We focus on comfort, safety and reliability.
+            </p>
+
+            <div class="contact">
+                <p>📧 info@kromacare.in</p>
+                <p>📞 9559166756 / 9452774473</p>
+            </div>
+
+            <button onclick="goHome()">⬅ Back to Home</button>
+
+        </div>
+
+        <!-- RIGHT IMAGE -->
+        <div class="image">
+            <img src="about.jpg" alt="About Image">
+        </div>
+
+    </div>
+
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+    <div class="footer-container">
+
+        <div class="footer-box">
+            <h3>Visit Us</h3>
+            <p>🌐 www.kromacare.in</p>
+            <p>📍 Kanpur, Uttar Pradesh, India</p>
+        </div>
+
+        <div class="footer-box">
+            <h3>Contact</h3>
+            <p>📧 info@kromacare.in</p>
+            <p>📞 9559166756</p>
+        </div>
+
+        <div class="footer-box">
+            <h3>Follow us</h3>
+            <div class="social">
+                <span>📷</span>
+                <span>▶</span>
+                <span>in</span>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- MAP -->
+    <iframe 
+    src="https://maps.google.com/maps?q=kanpur&t=&z=13&ie=UTF8&iwloc=&output=embed"
+    width="100%" height="200"></iframe>
+
+</div>
+
+<script>
+function goHome() {
+    window.location.href = "index.html";
+}
+</script>
+
+</body>
+</html>
